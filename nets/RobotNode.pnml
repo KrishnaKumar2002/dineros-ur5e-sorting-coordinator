@@ -1,0 +1,997 @@
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="PTNET-0" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <page id="top">
+      <page id="RobotNode">
+        <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                    <type>nodePage</type>
+                    <executor>multi</executor>
+                    <threads>1</threads>
+                                </toolspecific>
+        <page id="RobotStatus">
+          <place id="Robot-BatteryStatus">
+            <name>
+              <text>Selector-BatteryStatus</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                        <balloonMarking>
+                            <tokens>
+                                <token>{"id": "1"}</token>
+                            </tokens>
+                        </balloonMarking>
+                                                </toolspecific>
+            <initialMarking>
+              <text>1</text>
+            </initialMarking>
+          </place>
+          <place id="Robot-SensorStatus">
+            <name>
+              <text>Selector-SensorStatus</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                        <balloonMarking>
+                            <tokens>
+                                <token>{"id": "1"}</token>
+                            </tokens>
+                        </balloonMarking>
+                                                </toolspecific>
+            <initialMarking>
+              <text>1</text>
+            </initialMarking>
+          </place>
+        </page>
+        <page id="TimerBatteryCheck">
+          <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <type>callbackTimer</type>
+                        <group>RobotGroup1</group>
+                        <priority>1</priority>
+                        <timer>500000</timer>
+                                        </toolspecific>
+          <place id="BatCheck-PStart">
+            <name>
+              <text>BatCheck-PStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeStartType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="BatCheck-PEnd">
+            <name>
+              <text>BatCheck-PEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeEndType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="BatCheck-P0">
+            <name>
+              <text>BatCheck-P0</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <transition id="BatCheck-TEnd">
+            <name>
+              <text>BatCheck-TEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>transitionEndType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="BatCheck-T1">
+            <name>
+              <text>BatCheck-T1</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="BatCheck-TStart">
+            <name>
+              <text>BatCheck-TStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>transitionStartType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="BatCheck-T0">
+            <name>
+              <text>BatCheck-T0</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <referencePlace id="BatCheck-RP1" ref="Robot-BatteryStatus">
+            <name>
+              <text>BatCheck-RP1</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <arc id="a3" source="BatCheck-PStart" target="BatCheck-TStart">
+          </arc>
+          <arc id="a5" source="BatCheck-P0" target="BatCheck-T0">
+          </arc>
+          <arc id="a8" source="BatCheck-T0" target="BatCheck-PEnd">
+          </arc>
+          <arc id="a10" source="BatCheck-T1" target="BatCheck-PEnd">
+          </arc>
+          <arc id="a7" source="BatCheck-T0" target="BatCheck-RP1">
+          </arc>
+          <arc id="a9b" source="BatCheck-RP1" target="BatCheck-T1">
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>inhibitor</type>
+                                                </toolspecific>
+          </arc>
+          <arc id="a7b" source="BatCheck-RP1" target="BatCheck-T0">
+          </arc>
+          <arc id="a6" source="BatCheck-P0" target="BatCheck-T1">
+          </arc>
+          <arc id="a9" source="BatCheck-T1" target="BatCheck-RP1">
+          </arc>
+          <arc id="a4" source="BatCheck-PEnd" target="BatCheck-TEnd">
+          </arc>
+          <arc id="a3-2" source="BatCheck-TStart" target="BatCheck-P0">
+          </arc>
+        </page>
+        <page id="TimerSensorCheck">
+          <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <type>callbackTimer</type>
+                        <group>RobotGroup1</group>
+                        <timer>50000</timer>
+                        <priority>1</priority>
+                                        </toolspecific>
+          <place id="SensorCheck-P0">
+            <name>
+              <text>SensorCheck-P0</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="SensorCheck-PStart">
+            <name>
+              <text>SensorCheck-PStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeStartType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="SensorCheck-PEnd">
+            <name>
+              <text>SensorCheck-PEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeEndType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <transition id="SensorCheck-TStart">
+            <name>
+              <text>SensorCheck-TStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>transitionStartType</type>
+                            <timer>50000</timer>
+                                                </toolspecific>
+          </transition>
+          <transition id="SensorCheck-TEnd">
+            <name>
+              <text>SensorCheck-TEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>transitionEndType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="SensorCheck-T1">
+            <name>
+              <text>SensorCheck-T1</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="SensorCheck-T0">
+            <name>
+              <text>SensorCheck-T0</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <referencePlace id="SensorCheck-RP1" ref="Robot-SensorStatus">
+            <name>
+              <text>SensorCheck-RP1</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <arc id="a18" source="SensorCheck-T1" target="SensorCheck-PEnd">
+          </arc>
+          <arc id="a17" source="SensorCheck-T1" target="SensorCheck-RP1">
+          </arc>
+          <arc id="a11" source="SensorCheck-PStart" target="SensorCheck-TStart">
+          </arc>
+          <arc id="a14" source="SensorCheck-P0" target="SensorCheck-T1">
+          </arc>
+          <arc id="a12" source="SensorCheck-PEnd" target="SensorCheck-TEnd">
+          </arc>
+          <arc id="a15" source="SensorCheck-T0" target="SensorCheck-RP1">
+          </arc>
+          <arc id="a13" source="SensorCheck-P0" target="SensorCheck-T0">
+          </arc>
+          <arc id="a11-2" source="SensorCheck-TStart" target="SensorCheck-P0">
+          </arc>
+          <arc id="a16" source="SensorCheck-T0" target="SensorCheck-PEnd">
+          </arc>
+        </page>
+        <page id="TimerSendReport">
+          <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <type>callbackTimer</type>
+                        <group>RobotGroup1</group>
+                        <priority>2</priority>
+                        <timer>30</timer>
+                                        </toolspecific>
+          <place id="SendReport-PEnd">
+            <name>
+              <text>SendReport-PEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeEndType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="SendReport-P3">
+            <name>
+              <text>SendReport-P3</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="SendReport-P4">
+            <name>
+              <text>SendReport-P4</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="SendReport-P5">
+            <name>
+              <text>SendReport-P5</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="SendReport-P2">
+            <name>
+              <text>SendReport-P2</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="SendReport-P1">
+            <name>
+              <text>SendReport-P1</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="SendReport-P0">
+            <name>
+              <text>SendReport-P0</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="SendReport-PStart">
+            <name>
+              <text>SendReport-PStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeStartType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="SendReport-Send">
+            <name>
+              <text>SendReport-Send</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <transition id="SendReport-TEnd">
+            <name>
+              <text>SendReport-TEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>transitionEndType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="SendReport-TStart">
+            <name>
+              <text>SendReport-TStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>transitionStartType</type>
+                            <timer>5</timer>
+                                                </toolspecific>
+          </transition>
+          <transition id="SendReport-T3">
+            <name>
+              <text>SendReport-T3</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="SendReport-EnergyLow">
+            <name>
+              <text>SendReport-EnergyLow</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="SendReport-T0">
+            <name>
+              <text>SendReport-T0</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="SendReport-EnergyHigh">
+            <name>
+              <text>SendReport-EnergyHigh</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="SendReport-T2">
+            <name>
+              <text>SendReport-T2</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="SendReport-T5">
+            <name>
+              <text>SendReport-T5</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="SendReport-T1">
+            <name>
+              <text>SendReport-T1</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="SendReport-T4">
+            <name>
+              <text>SendReport-T4</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <referencePlace id="SendReport-RP1" ref="Robot-BatteryStatus">
+            <name>
+              <text>SendReport-RP1</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <referencePlace id="SendReport-RP2" ref="Robot-SensorStatus">
+            <name>
+              <text>SendReport-RP2</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <arc id="a21" source="SendReport-PStart" target="SendReport-TStart"></arc>
+          <arc id="a28" source="SendReport-TStart" target="SendReport-P0"></arc>
+          <arc id="a34" source="SendReport-P0" target="SendReport-T0"></arc>
+          <arc id="a19b" source="SendReport-P0" target="SendReport-T1"></arc>
+          <arc id="a29" source="SendReport-RP1" target="SendReport-T0">
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+                            <type>inhibitor</type>
+            </toolspecific>
+          </arc>
+          <arc id="a27" source="SendReport-RP1" target="SendReport-T1"></arc>
+          <arc id="a23" source="SendReport-T1" target="SendReport-P1"></arc>
+          <arc id="a26" source="SendReport-T0" target="SendReport-P1"></arc>
+          <arc id="a24" source="SendReport-RP2" target="SendReport-T3">
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+                            <type>inhibitor</type>
+            </toolspecific>
+          </arc>
+          <arc id="a30" source="SendReport-P1" target="SendReport-T3"></arc>
+          <arc id="a37" source="SendReport-P1" target="SendReport-T2"></arc>
+          <arc id="a39" source="SendReport-RP2" target="SendReport-T2"></arc>
+
+          <arc id="a22" source="SendReport-T2" target="SendReport-P2"></arc>
+          <arc id="a20" source="SendReport-T3" target="SendReport-P2"></arc>
+          <arc id="a35" source="SendReport-P2" target="SendReport-EnergyLow"></arc>
+          <arc id="a36" source="SendReport-P2" target="SendReport-EnergyHigh"></arc>
+          <arc id="a25" source="SendReport-EnergyLow" target="SendReport-P3"></arc>
+          <arc id="a19a" source="SendReport-EnergyHigh" target="SendReport-P3"></arc>
+          <arc id="a39b" source="SendReport-P3" target="SendReport-T4"></arc>
+          <arc id="a33" source="SendReport-T4" target="SendReport-P4"></arc>
+          <arc id="a31" source="SendReport-T4" target="SendReport-Send"></arc>
+          <arc id="a38" source="SendReport-Send" target="SendReport-T5">
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+                            <type>inhibitor</type>
+            </toolspecific>
+          </arc>
+          <arc id="a32" source="SendReport-T5" target="SendReport-PEnd"></arc>
+          <arc id="a-add1" source="SendReport-PEnd" target="SendReport-TEnd"></arc>
+          <arc id="a-add2" source="SendReport-P4" target="SendReport-T5"></arc>
+        </page>
+        <page id="ServiceDrive">
+          <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <type>callbackServer</type> <!-- replaced serverPrototype -->
+                        <group>RobotGroup2</group>
+                        <serviceName>DriveService</serviceName>
+                        <priority>1</priority>
+                                        </toolspecific>
+          <place id="Drive-P0">
+            <name>
+              <text>Drive-P0</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="Drive-P1">
+            <name>
+              <text>Drive-P1</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="Drive-PStart">
+            <name>
+              <text>Drive-PStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeStartType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="Drive-PEnd">
+            <name>
+              <text>Drive-PEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeEndType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <transition id="Drive-TStart">
+            <name>
+              <text>Drive-TStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionStartType</type>
+                            <node>RobotNode</node>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="Drive-TEnd">
+            <name>
+              <text>Drive-TEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionEndType</type>
+                            <node>RobotNode</node>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="Drive-Drive">
+            <name>
+              <text>Drive-Drive</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="0" end="4"/>
+                                                </toolspecific>
+          </transition>
+          <arc id="a41" source="Drive-TEnd" target="Drive-PEnd">
+          </arc>
+          <arc id="a44" source="Drive-Drive" target="Drive-P1">
+          </arc>
+          <arc id="a42" source="Drive-TStart" target="Drive-P0">
+          </arc>
+          <arc id="a45" source="Drive-P1" target="Drive-TEnd">
+          </arc>
+          <arc id="a43" source="Drive-P0" target="Drive-Drive">
+          </arc>
+          <arc id="a40" source="Drive-PStart" target="Drive-TStart">
+          </arc>
+        </page>
+        <page id="ServicePick">
+          <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <type>callbackServer</type> <!-- replaced serverPrototype -->
+                        <group>RobotGroup2</group>
+                        <serviceName>PickService</serviceName>
+                        <priority>2</priority>
+                                        </toolspecific>
+          <place id="Pick-P0">
+            <name>
+              <text>Pick-P0</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="Pick-PEnd">
+            <name>
+              <text>Pick-PEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeEndType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="Pick-P1">
+            <name>
+              <text>Pick-P1</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="Pick-PStart">
+            <name>
+              <text>Pick-PStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeStartType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <transition id="Pick-TStart">
+            <name>
+              <text>Pick-TStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionStartType</type>
+                            <node>RobotNode</node>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="Pick-Pick">
+            <name>
+              <text>Pick-Pick</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="0" end="40"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="Pick-TEnd">
+            <name>
+              <text>Pick-TEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionEndType</type>
+                            <node>RobotNode</node>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <arc id="a49" source="Pick-P0" target="Pick-Pick">
+          </arc>
+          <arc id="a46" source="Pick-PStart" target="Pick-TStart">
+          </arc>
+          <arc id="a47" source="Pick-TEnd" target="Pick-PEnd">
+          </arc>
+          <arc id="a48" source="Pick-TStart" target="Pick-P0">
+          </arc>
+          <arc id="a50" source="Pick-Pick" target="Pick-P1">
+          </arc>
+          <arc id="a51" source="Pick-P1" target="Pick-TEnd">
+          </arc>
+        </page>
+        <page id="ServiceDrop">
+          <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <type>callbackServer</type> <!-- replaced serverPrototype -->
+                        <group>RobotGroup3</group>
+                        <serviceName>DropService</serviceName>
+                        <priority>2</priority>
+                                        </toolspecific>
+          <place id="Drop-P1">
+            <name>
+              <text>Drop-P1</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="Drop-PEnd">
+            <name>
+              <text>Drop-PEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeEndType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="Drop-P0">
+            <name>
+              <text>Drop-P0</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="Drop-PStart">
+            <name>
+              <text>Drop-PStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeStartType</type>
+                            <node>RobotNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <transition id="Drop-TEnd">
+            <name>
+              <text>Drop-TEnd</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionEndType</type>
+                            <node>RobotNode</node>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="Drop-TStart">
+            <name>
+              <text>Drop-TStart</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionStartType</type>
+                            <node>RobotNode</node>
+                            <time start="1" end="1"/>
+                                                </toolspecific>
+          </transition>
+          <transition id="Drop-Drop">
+            <name>
+              <text>Drop-Drop</text>
+            </name>
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <type>timeTransitionType</type>
+                            <time start="0" end="25"/>
+                                                </toolspecific>
+          </transition>
+          <arc id="a52" source="Drop-PStart" target="Drop-TStart">
+          </arc>
+          <arc id="a57" source="Drop-P1" target="Drop-TEnd">
+          </arc>
+          <arc id="a56" source="Drop-Drop" target="Drop-P1">
+          </arc>
+          <arc id="a53" source="Drop-TEnd" target="Drop-PEnd">
+          </arc>
+          <arc id="a54" source="Drop-TStart" target="Drop-P0">
+          </arc>
+          <arc id="a55" source="Drop-P0" target="Drop-Drop">
+          </arc>
+        </page>
+      </page>
+    </page>
+    <name>
+      <text>MobileCleaning</text>
+    </name>
+    <toolspecific tool="de.tudresden.inf.st.pnml.splitter" version="0.0.1">
+
+<ports><port limit="0" name="Status" placeType="pub">SendReport-Send</port><port limit="0" name="Maintenance" placeType="pub">ReadReport-Send</port><port limit="0" name="CleanUp" placeType="pub">Selector-Publisher</port><port limit="0" name="Drop" placeType="pub">MainA-Send</port><port limit="0" name="Status" placeType="sub">ReadReport-PStart</port><port limit="0" name="Maintenance" placeType="sub">ChargeWF-PStart</port><port limit="0" name="CleanUp" placeType="sub">MainA-PStart</port><port limit="0" name="Drop" placeType="sub">MainB-PStart</port><port cResponsePlace="ChargeWF-P3" name="DropService" placeType="creq">ChargeWF-P2</port><port cResponsePlace="MainB-P5" name="DropService" placeType="creq">MainB-P4</port><port cResponsePlace="ChargeWF-P5" name="DropService" placeType="creq">ChargeWF-P4</port><port cResponsePlace="ChargeWF-P7" name="ChargerService" placeType="creq">ChargeWF-P6</port><port cResponsePlace="MainA-P5" name="PickService" placeType="creq">MainA-P4</port><port cResponsePlace="ChargeWF-P3" name="DriveService" placeType="creq">ChargeWF-P2</port><port cResponsePlace="MainB-P3" name="DriveService" placeType="creq">MainB-P2</port><port cResponsePlace="MainA-P3" name="DriveService" placeType="creq">MainA-P2</port><port cRequestPlace="ChargeWF-P2" name="DropService" placeType="cres">ChargeWF-P3</port><port cRequestPlace="ChargeWF-P4" name="DropService" placeType="cres">ChargeWF-P5</port><port cRequestPlace="MainB-P4" name="DropService" placeType="cres">MainB-P5</port><port cRequestPlace="ChargeWF-P6" name="ChargerService" placeType="cres">ChargeWF-P7</port><port cRequestPlace="MainA-P4" name="PickService" placeType="cres">MainA-P5</port><port cRequestPlace="ChargeWF-P2" name="DriveService" placeType="cres">ChargeWF-P3</port><port cRequestPlace="MainA-P2" name="DriveService" placeType="cres">MainA-P3</port><port cRequestPlace="MainB-P2" name="DriveService" placeType="cres">MainB-P3</port><port limit="1" name="DropService" placeType="sreq">Drop-PStart</port><port limit="1" name="ChargerService" placeType="sreq">Charge-PStart</port><port limit="1" name="PickService" placeType="sreq">Pick-PStart</port><port limit="1" name="DriveService" placeType="sreq">Drive-PStart</port><port limit="1" name="DropService" placeType="sres">Drop-PEnd</port><port limit="1" name="ChargerService" placeType="sres">Charge-PEnd</port><port limit="1" name="PickService" placeType="sres">Pick-PEnd</port><port limit="1" name="DriveService" placeType="sres">Drive-PEnd</port></ports>        </toolspecific>
+    <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+            <inputsignals>
+            </inputsignals>
+            <callbackgroups>
+                <group>
+                    <id>RobotGroup1</id>
+                    <type>exclusive</type>
+                    <priority>1</priority>
+                </group>
+                <group>
+                    <id>RobotGroup2</id>
+                    <type>exclusive</type>
+                    <priority>2</priority>
+                </group>
+                <group>
+                    <id>RobotGroup3</id>
+                    <type>exclusive</type>
+                    <priority>3</priority>
+                </group>
+                <group>
+                    <id>ChargerGroup</id>
+                    <type>exclusive</type>
+                    <priority>5</priority>
+                </group>
+                <group>
+                    <id>ControllerGroup</id>
+                    <type>exclusive</type>
+                    <priority>6</priority>
+                </group>
+            </callbackgroups>
+            </toolspecific>
+  </net>
+</pnml>

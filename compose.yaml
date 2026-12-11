@@ -1,0 +1,26 @@
+# DiNeROS student kit, exercise 2. Start with ./run.sh; it loads the image and starts the container.
+#   docker compose exec dineros bash   a command line in the container
+#   docker compose down                stop it
+name: dineros-2
+
+services:
+  dineros:
+    image: dineros-student-2
+    pull_policy: never           # the image comes from dineros-student-2.tar.gz, not from the internet
+    # The provided image is built for x86-64; on Apple Silicon Docker emulates it (slower).
+    platform: linux/amd64
+    # Files you create in /work belong to this user on the host (Linux).
+    # If your user id is not 1000, start with: DINEROS_UID=$(id -u) DINEROS_GID=$(id -g) docker compose up -d
+    user: "${DINEROS_UID:-1000}:${DINEROS_GID:-1000}"
+    working_dir: /work
+    volumes:
+      - .:/work
+    # 6080: RViz in the browser (http://localhost:6080/vnc.html)
+    # 8080: control panel (http://localhost:8080)
+    # 5000: Petri net editor with live marking; 9001: its MQTT broker (WebSocket)
+    ports:
+      - "127.0.0.1:${DINEROS_VNC_PORT:-6080}:6080"
+      - "127.0.0.1:${DINEROS_PANEL_PORT:-8080}:8080"
+      - "127.0.0.1:${DINEROS_EDITOR_PORT:-5000}:5000"
+      - "127.0.0.1:${DINEROS_MQTT_WS_PORT:-9001}:9001"
+    shm_size: "1gb"

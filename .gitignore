@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Large Docker image archive & runtime artifacts
+dineros-student-2.tar.gz
+dineros_trace_*.csv
+run.log
+run.pdf
+
+# OS / IDE clutter
+.DS_Store
+127.0.0.1*

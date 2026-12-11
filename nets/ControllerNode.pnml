@@ -1,0 +1,1145 @@
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="PTNET-0" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <page id="top">
+      <page id="ControllerNode">
+        <graphics><position x="40" y="40" /><dimension x="1200" y="1740" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                    <type>nodePage</type>
+                    <executor>multi</executor>
+                    <threads>2</threads>
+                    <outputsignals>
+                        <outputsignal id="robot_busy">
+                            <clause>(Controller-HardwareAccess = 0) OR (Controller-SceneAccess = 0) OR (MainB-PStart + MainB-P0 &gt; 0)</clause>
+                        </outputsignal>
+                    </outputsignals>
+                                </toolspecific>
+        <page id="Resources">
+          <graphics><position x="80" y="110" /><dimension x="360" y="150" /></graphics><place id="Controller-SceneAccess">
+            <name>
+              <text>Controller-SceneAccess</text>
+            </name>
+            <graphics><position x="180" y="205" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <balloonMarking>
+                                <tokens>
+                                    <token>{"id": "-1"}</token>
+                                </tokens>
+                            </balloonMarking>
+                                                </toolspecific>
+            <initialMarking>
+              <text>1</text>
+            </initialMarking>
+          </place>
+          <place id="Controller-HardwareAccess">
+            <name>
+              <text>Controller-HardwareAccess</text>
+            </name>
+            <graphics><position x="340" y="205" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>RobotNode</node>
+                            <balloonMarking>
+                                <tokens>
+                                    <token>{"id": "-1"}</token>
+                                </tokens>
+                            </balloonMarking>
+                                                </toolspecific>
+            <initialMarking>
+              <text>1</text>
+            </initialMarking>
+          </place>
+        </page>
+        <page id="SubscriberMainA">
+          <graphics><position x="80" y="350" /><dimension x="1100" y="350" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <type>callbackSubscriber</type>
+                        <group>ControllerGroup</group>
+                        <priority>1</priority>
+                                        </toolspecific>
+          <place id="MainA-PStart">
+            <name>
+              <text>MainA-PStart</text>
+            </name>
+            <graphics><position x="150" y="480" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeStartType</type>
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainA-P6">
+            <name>
+              <text>MainA-P6</text>
+            </name>
+            <graphics><position x="815" y="590" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainA-P2">
+            <name>
+              <text>MainA-P2</text>
+            </name>
+            <graphics><position x="720" y="480" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainA-P0">
+            <name>
+              <text>MainA-P0</text>
+            </name>
+            <graphics><position x="340" y="480" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainA-P4">
+            <name>
+              <text>MainA-P4</text>
+            </name>
+            <graphics><position x="1005" y="480" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainA-P3">
+            <name>
+              <text>MainA-P3</text>
+            </name>
+            <graphics><position x="815" y="480" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                            <type>serviceReply</type>
+                            <priority>1</priority>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainA-PEnd">
+            <name>
+              <text>MainA-PEnd</text>
+            </name>
+            <graphics><position x="435" y="590" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeEndType</type>
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainA-P5">
+            <name>
+              <text>MainA-P5</text>
+            </name>
+            <graphics><position x="1005" y="590" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                            <type>serviceReply</type> 
+                            <priority>2</priority>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainA-Send">
+            <name>
+              <text>MainA-Send</text>
+            </name>
+            <graphics><position x="625" y="590" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainA-P7">
+            <name>
+              <text>MainA-P7</text>
+            </name>
+            <graphics><position x="740" y="660" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainA-P1">
+            <name>
+              <text>MainA-P1</text>
+            </name>
+            <graphics><position x="530" y="480" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <transition id="MainA-T0">
+            <name>
+              <text>MainA-T0</text>
+            </name>
+            <graphics><position x="435" y="480" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <inputsignalclause>sorting_allowed</inputsignalclause>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainA-T4">
+            <name>
+              <text>MainA-T4</text>
+            </name>
+            <graphics><position x="720" y="590" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainA-TStart">
+            <name>
+              <text>MainA-TStart</text>
+            </name>
+            <graphics><position x="245" y="480" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionStartType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainA-T1">
+            <name>
+              <text>MainA-T1</text>
+            </name>
+            <graphics><position x="625" y="480" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainA-T2">
+            <name>
+              <text>MainA-T2</text>
+            </name>
+            <graphics><position x="910" y="480" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainA-T5">
+            <name>
+              <text>MainA-T5</text>
+            </name>
+            <graphics><position x="530" y="590" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainA-TEnd">
+            <name>
+              <text>MainA-TEnd</text>
+            </name>
+            <graphics><position x="340" y="590" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionEndType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainA-T3">
+            <name>
+              <text>MainA-T3</text>
+            </name>
+            <graphics><position x="910" y="590" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <referencePlace id="MainA-RP3" ref="Controller-SceneAccess">
+            <name>
+              <text>MainA-RP3</text>
+            </name>
+            <graphics><position x="495" y="652" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <referencePlace id="MainA-RP1" ref="Controller-SceneAccess">
+            <name>
+              <text>MainA-RP1</text>
+            </name>
+            <graphics><position x="590" y="418" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <referencePlace id="MainA-RP0" ref="Controller-HardwareAccess">
+            <name>
+              <text>MainA-RP0</text>
+            </name>
+            <graphics><position x="400" y="418" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <referencePlace id="MainA-RP2" ref="Controller-HardwareAccess">
+            <name>
+              <text>MainA-RP2</text>
+            </name>
+            <graphics><position x="570" y="652" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <arc id="a95" source="MainA-T5" target="MainA-RP2">
+          </arc>
+          <arc id="a89" source="MainA-P5" target="MainA-T3">
+          </arc>
+          <arc id="a83" source="MainA-T0" target="MainA-P1">
+          </arc>
+          <arc id="a78" source="MainA-PStart" target="MainA-TStart">
+          </arc>
+          <arc id="a93" source="MainA-T4" target="MainA-Send">
+          </arc>
+          <arc id="a92" source="MainA-T4" target="MainA-P7">
+          </arc>
+          <arc id="a97" source="MainA-T5" target="MainA-PEnd">
+          </arc>
+          <arc id="a80" source="MainA-TStart" target="MainA-P0">
+          </arc>
+          <arc id="a96" source="MainA-T5" target="MainA-RP3">
+          </arc>
+          <arc id="a86" source="MainA-T1" target="MainA-P2">
+          </arc>
+          <arc id="a81" source="MainA-P0" target="MainA-T0">
+          </arc>
+          <arc id="an7" source="MainA-P7" target="MainA-T5">
+          </arc>
+          <arc id="a94" source="MainA-Send" target="MainA-T5">
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>inhibitor</type>
+                                                </toolspecific>
+          </arc>
+          <arc id="a85" source="MainA-RP1" target="MainA-T1">
+          </arc>
+          <arc id="a88" source="MainA-T2" target="MainA-P4">
+          </arc>
+          <arc id="a90" source="MainA-T3" target="MainA-P6">
+          </arc>
+          <arc id="a79" source="MainA-PEnd" target="MainA-TEnd">
+          </arc>
+          <arc id="a84" source="MainA-P1" target="MainA-T1">
+          </arc>
+          <arc id="a87" source="MainA-P3" target="MainA-T2">
+          </arc>
+          <arc id="a82" source="MainA-RP0" target="MainA-T0">
+          </arc>
+          <arc id="a91" source="MainA-P6" target="MainA-T4">
+          </arc>
+        </page>
+        <page id="SubscriberMainB">
+          <graphics><position x="80" y="725" /><dimension x="1100" y="350" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <type>callbackSubscriber</type>
+                        <group>ControllerGroup</group>
+                        <priority>1</priority>
+                                        </toolspecific>
+          <place id="MainB-P0">
+            <name>
+              <text>MainB-P0</text>
+            </name>
+            <graphics><position x="340" y="855" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainB-P2">
+            <name>
+              <text>MainB-P2</text>
+            </name>
+            <graphics><position x="720" y="855" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainB-P4">
+            <name>
+              <text>MainB-P4</text>
+            </name>
+            <graphics><position x="1005" y="855" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainB-P1">
+            <name>
+              <text>MainB-P1</text>
+            </name>
+            <graphics><position x="530" y="855" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainB-P3">
+            <name>
+              <text>MainB-P3</text>
+            </name>
+            <graphics><position x="815" y="855" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                            <type>serviceReply</type>
+                            <priority>1</priority>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainB-P5">
+            <name>
+              <text>MainB-P5</text>
+            </name>
+            <graphics><position x="1005" y="965" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                            <type>serviceReply</type> 
+                            <priority>2</priority>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainB-PEnd">
+            <name>
+              <text>MainB-PEnd</text>
+            </name>
+            <graphics><position x="815" y="965" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeEndType</type>
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="MainB-PStart">
+            <name>
+              <text>MainB-PStart</text>
+            </name>
+            <graphics><position x="150" y="855" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeStartType</type>
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <transition id="MainB-TStart">
+            <name>
+              <text>MainB-TStart</text>
+            </name>
+            <graphics><position x="245" y="855" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionStartType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainB-T1">
+            <name>
+              <text>MainB-T1</text>
+            </name>
+            <graphics><position x="625" y="855" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainB-T0">
+            <name>
+              <text>MainB-T0</text>
+            </name>
+            <graphics><position x="435" y="855" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainB-T2">
+            <name>
+              <text>MainB-T2</text>
+            </name>
+            <graphics><position x="910" y="855" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainB-TEnd">
+            <name>
+              <text>MainB-TEnd</text>
+            </name>
+            <graphics><position x="720" y="965" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionEndType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="MainB-T3">
+            <name>
+              <text>MainB-T3</text>
+            </name>
+            <graphics><position x="910" y="965" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <referencePlace id="MainB-RP1" ref="Controller-SceneAccess">
+            <name>
+              <text>MainB-RP1</text>
+            </name>
+            <graphics><position x="400" y="793" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <referencePlace id="MainB-RP3" ref="Controller-SceneAccess">
+            <name>
+              <text>MainB-RP3</text>
+            </name>
+            <graphics><position x="875" y="1027" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <referencePlace id="MainB-RP0" ref="Controller-HardwareAccess">
+            <name>
+              <text>MainB-RP0</text>
+            </name>
+            <graphics><position x="590" y="793" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <referencePlace id="MainB-RP2" ref="Controller-HardwareAccess">
+            <name>
+              <text>MainB-RP2</text>
+            </name>
+            <graphics><position x="950" y="1027" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <arc id="a97a" source="MainB-TStart" target="MainB-P0">
+          </arc>
+          <arc id="a106" source="MainB-P5" target="MainB-T3">
+          </arc>
+          <arc id="a99" source="MainB-RP1" target="MainB-T0">
+          </arc>
+          <arc id="a98" source="MainB-P0" target="MainB-T0">
+          </arc>
+          <arc id="a104" source="MainB-P3" target="MainB-T2">
+          </arc>
+          <arc id="a96a" source="MainB-PEnd" target="MainB-TEnd">
+          </arc>
+          <arc id="a109" source="MainB-T3" target="MainB-PEnd">
+          </arc>
+          <arc id="a103" source="MainB-T1" target="MainB-P2">
+          </arc>
+          <arc id="a102" source="MainB-RP0" target="MainB-T1">
+          </arc>
+          <arc id="a100" source="MainB-T0" target="MainB-P1">
+          </arc>
+          <arc id="a101" source="MainB-P1" target="MainB-T1">
+          </arc>
+          <arc id="a108" source="MainB-T3" target="MainB-RP3">
+          </arc>
+          <arc id="a107" source="MainB-T3" target="MainB-RP2">
+          </arc>
+          <arc id="a95a" source="MainB-PStart" target="MainB-TStart">
+          </arc>
+          <arc id="a105" source="MainB-T2" target="MainB-P4">
+          </arc>
+        </page>
+        <page id="SubscriberChargeWF">
+          <graphics><position x="80" y="1100" /><dimension x="1100" y="350" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <type>callbackSubscriber</type>
+                        <group>ControllerGroup</group>
+                        <priority>1</priority>
+                                        </toolspecific>
+          <place id="ChargeWF-P3">
+            <name>
+              <text>ChargeWF-P3</text>
+            </name>
+            <graphics><position x="815" y="1230" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                            <type>serviceReply</type> 
+                            <priority>1</priority>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ChargeWF-PEnd">
+            <name>
+              <text>ChargeWF-PEnd</text>
+            </name>
+            <graphics><position x="530" y="1340" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeEndType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ChargeWF-P2">
+            <name>
+              <text>ChargeWF-P2</text>
+            </name>
+            <graphics><position x="720" y="1230" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ChargeWF-P6">
+            <name>
+              <text>ChargeWF-P6</text>
+            </name>
+            <graphics><position x="815" y="1340" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ChargeWF-PStart">
+            <name>
+              <text>ChargeWF-PStart</text>
+            </name>
+            <graphics><position x="150" y="1230" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeStartType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ChargeWF-P4">
+            <name>
+              <text>ChargeWF-P4</text>
+            </name>
+            <graphics><position x="1005" y="1230" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ChargeWF-P1">
+            <name>
+              <text>ChargeWF-P1</text>
+            </name>
+            <graphics><position x="530" y="1230" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ChargeWF-P7">
+            <name>
+              <text>ChargeWF-P7</text>
+            </name>
+            <graphics><position x="720" y="1340" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                            <type>serviceReply</type> 
+                            <priority>3</priority>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ChargeWF-P0">
+            <name>
+              <text>ChargeWF-P0</text>
+            </name>
+            <graphics><position x="340" y="1230" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ChargeWF-P5">
+            <name>
+              <text>ChargeWF-P5</text>
+            </name>
+            <graphics><position x="1005" y="1340" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                            <type>serviceReply</type> 
+                            <priority>2</priority>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <transition id="ChargeWF-T2">
+            <name>
+              <text>ChargeWF-T2</text>
+            </name>
+            <graphics><position x="910" y="1230" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="ChargeWF-T1">
+            <name>
+              <text>ChargeWF-T1</text>
+            </name>
+            <graphics><position x="625" y="1230" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="ChargeWF-TStart">
+            <name>
+              <text>ChargeWF-TStart</text>
+            </name>
+            <graphics><position x="245" y="1230" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionStartType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="ChargeWF-T4">
+            <name>
+              <text>ChargeWF-T4</text>
+            </name>
+            <graphics><position x="625" y="1340" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="ChargeWF-T0">
+            <name>
+              <text>ChargeWF-T0</text>
+            </name>
+            <graphics><position x="435" y="1230" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <inputsignalclause>charge_allowed</inputsignalclause>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="ChargeWF-TEnd">
+            <name>
+              <text>ChargeWF-TEnd</text>
+            </name>
+            <graphics><position x="435" y="1340" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionEndType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="ChargeWF-T3">
+            <name>
+              <text>ChargeWF-T3</text>
+            </name>
+            <graphics><position x="910" y="1340" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <referencePlace id="ChargeWF-RP3" ref="Controller-SceneAccess">
+            <name>
+              <text>ChargeWF-RP3</text>
+            </name>
+            <graphics><position x="590" y="1402" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <referencePlace id="ChargeWF-RP1" ref="Controller-SceneAccess">
+            <name>
+              <text>ChargeWF-RP1</text>
+            </name>
+            <graphics><position x="590" y="1168" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <referencePlace id="ChargeWF-RP2" ref="Controller-HardwareAccess">
+            <name>
+              <text>ChargeWF-RP2</text>
+            </name>
+            <graphics><position x="665" y="1402" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <referencePlace id="ChargeWF-RP0" ref="Controller-HardwareAccess">
+            <name>
+              <text>ChargeWF-RP0</text>
+            </name>
+            <graphics><position x="400" y="1168" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+          </referencePlace>
+          <arc id="a125" source="ChargeWF-T4" target="ChargeWF-RP3">
+          </arc>
+          <arc id="a126" source="ChargeWF-T4" target="ChargeWF-PEnd">
+          </arc>
+          <arc id="a120" source="ChargeWF-T2" target="ChargeWF-P4">
+          </arc>
+          <arc id="a117" source="ChargeWF-RP1" target="ChargeWF-T1">
+          </arc>
+          <arc id="a114" source="ChargeWF-RP0" target="ChargeWF-T0">
+          </arc>
+          <arc id="a116" source="ChargeWF-P1" target="ChargeWF-T1">
+          </arc>
+          <arc id="a123" source="ChargeWF-P7" target="ChargeWF-T4">
+          </arc>
+          <arc id="a119" source="ChargeWF-P3" target="ChargeWF-T2">
+          </arc>
+          <arc id="a113" source="ChargeWF-P0" target="ChargeWF-T0">
+          </arc>
+          <arc id="a111" source="ChargeWF-PEnd" target="ChargeWF-TEnd">
+          </arc>
+          <arc id="a112" source="ChargeWF-TStart" target="ChargeWF-P0">
+          </arc>
+          <arc id="a121" source="ChargeWF-P5" target="ChargeWF-T3">
+          </arc>
+          <arc id="a124" source="ChargeWF-T4" target="ChargeWF-RP2">
+          </arc>
+          <arc id="a110" source="ChargeWF-PStart" target="ChargeWF-TStart">
+          </arc>
+          <arc id="a122" source="ChargeWF-T3" target="ChargeWF-P6">
+          </arc>
+          <arc id="a115" source="ChargeWF-T0" target="ChargeWF-P1">
+          </arc>
+          <arc id="a118" source="ChargeWF-T1" target="ChargeWF-P2">
+          </arc>
+        </page>
+        <page id="SubscriberReadReport">
+          <graphics><position x="80" y="1475" /><dimension x="1100" y="240" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <type>callbackSubscriber</type>
+                        <group>ControllerGroup</group>
+                        <priority>1</priority>
+                                        </toolspecific>
+          <place id="ReadReport-P0">
+            <name>
+              <text>ReadReport-P0</text>
+            </name>
+            <graphics><position x="340" y="1605" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ReadReport-PEnd">
+            <name>
+              <text>ReadReport-PEnd</text>
+            </name>
+            <graphics><position x="720" y="1605" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeEndType</type>
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ReadReport-P1">
+            <name>
+              <text>ReadReport-P1</text>
+            </name>
+            <graphics><position x="530" y="1605" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ReadReport-Send">
+            <name>
+              <text>ReadReport-Send</text>
+            </name>
+            <graphics><position x="455" y="1675" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <place id="ReadReport-PStart">
+            <name>
+              <text>ReadReport-PStart</text>
+            </name>
+            <graphics><position x="150" y="1605" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>placeStartType</type>
+                            <node>ControllerNode</node>
+                                                </toolspecific>
+            <initialMarking>
+              <text>0</text>
+            </initialMarking>
+          </place>
+          <transition id="ReadReport-TEnd">
+            <name>
+              <text>ReadReport-TEnd</text>
+            </name>
+            <graphics><position x="815" y="1605" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionEndType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="ReadReport-LowPower">
+            <name>
+              <text>ReadReport-LowPower</text>
+            </name>
+            <graphics><position x="435" y="1605" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+      
+          <transition id="ReadReport-TStart">
+            <name>
+              <text>ReadReport-TStart</text>
+            </name>
+            <graphics><position x="245" y="1605" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>transitionStartType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+          <transition id="ReadReport-Process">
+            <name>
+              <text>ReadReport-Process</text>
+            </name>
+            <graphics><position x="625" y="1605" /><dimension x="40" y="40" /></graphics><toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>timeTransitionType</type>
+                            <node>ControllerNode</node>
+                            <time start="1" end="1" />
+                                                </toolspecific>
+          </transition>
+         
+          <arc id="a128" source="ReadReport-PEnd" target="ReadReport-TEnd">
+          </arc>
+          
+          <arc id="a130" source="ReadReport-P0" target="ReadReport-LowPower">
+          </arc>
+          <arc id="a129" source="ReadReport-TStart" target="ReadReport-P0">
+          </arc>
+          <arc id="a132" source="ReadReport-LowPower" target="ReadReport-P1">
+          </arc>
+          <arc id="a135" source="ReadReport-P1" target="ReadReport-Process">
+          </arc>
+          <arc id="a137" source="ReadReport-Process" target="ReadReport-PEnd">
+          </arc>
+          <arc id="a133" source="ReadReport-LowPower" target="ReadReport-Send">
+          </arc>
+          <arc id="a127" source="ReadReport-PStart" target="ReadReport-TStart">
+          </arc>
+          <arc id="a134" source="ReadReport-Send" target="ReadReport-Process">
+            <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                            <type>inhibitor</type>
+                                                </toolspecific>
+          </arc>
+        </page>
+      </page>
+    </page>
+    <name>
+      <text>MobileCleaning</text>
+    </name>
+    <toolspecific tool="de.tudresden.inf.st.pnml.splitter" version="0.0.1">
+
+<ports><port limit="0" name="Status" placeType="pub">SendReport-Send</port><port limit="0" name="Maintenance" placeType="pub">ReadReport-Send</port><port limit="0" name="CleanUp" placeType="pub">Selector-Publisher</port><port limit="0" name="Drop" placeType="pub">MainA-Send</port><port limit="0" name="Status" placeType="sub">ReadReport-PStart</port><port limit="0" name="Maintenance" placeType="sub">ChargeWF-PStart</port><port limit="0" name="CleanUp" placeType="sub">MainA-PStart</port><port limit="0" name="Drop" placeType="sub">MainB-PStart</port><port cResponsePlace="ChargeWF-P3" name="DropService" placeType="creq">ChargeWF-P2</port><port cResponsePlace="MainB-P5" name="DropService" placeType="creq">MainB-P4</port><port cResponsePlace="ChargeWF-P5" name="DropService" placeType="creq">ChargeWF-P4</port><port cResponsePlace="ChargeWF-P7" name="ChargerService" placeType="creq">ChargeWF-P6</port><port cResponsePlace="MainA-P5" name="PickService" placeType="creq">MainA-P4</port><port cResponsePlace="ChargeWF-P3" name="DriveService" placeType="creq">ChargeWF-P2</port><port cResponsePlace="MainB-P3" name="DriveService" placeType="creq">MainB-P2</port><port cResponsePlace="MainA-P3" name="DriveService" placeType="creq">MainA-P2</port><port cRequestPlace="ChargeWF-P2" name="DropService" placeType="cres">ChargeWF-P3</port><port cRequestPlace="ChargeWF-P4" name="DropService" placeType="cres">ChargeWF-P5</port><port cRequestPlace="MainB-P4" name="DropService" placeType="cres">MainB-P5</port><port cRequestPlace="ChargeWF-P6" name="ChargerService" placeType="cres">ChargeWF-P7</port><port cRequestPlace="MainA-P4" name="PickService" placeType="cres">MainA-P5</port><port cRequestPlace="ChargeWF-P2" name="DriveService" placeType="cres">ChargeWF-P3</port><port cRequestPlace="MainA-P2" name="DriveService" placeType="cres">MainA-P3</port><port cRequestPlace="MainB-P2" name="DriveService" placeType="cres">MainB-P3</port><port limit="1" name="DropService" placeType="sreq">Drop-PStart</port><port limit="1" name="ChargerService" placeType="sreq">Charge-PStart</port><port limit="1" name="PickService" placeType="sreq">Pick-PStart</port><port limit="1" name="DriveService" placeType="sreq">Drive-PStart</port><port limit="1" name="DropService" placeType="sres">Drop-PEnd</port><port limit="1" name="ChargerService" placeType="sres">Charge-PEnd</port><port limit="1" name="PickService" placeType="sres">Pick-PEnd</port><port limit="1" name="DriveService" placeType="sres">Drive-PEnd</port></ports>        </toolspecific>
+    <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+            <inputsignals>
+                <inputsignal>
+                    <inputsignalID>sorting_allowed</inputsignalID>
+                    <initialvalue>false</initialvalue>
+                </inputsignal>
+                <inputsignal>
+                    <inputsignalID>charge_allowed</inputsignalID>
+                    <initialvalue>false</initialvalue>
+                </inputsignal>
+            </inputsignals>
+            <callbackgroups>
+                <group>
+                    <graphics><position x="60" y="290" /><dimension x="1160" y="1450" /></graphics><id>ControllerGroup</id>
+                    <type>exclusive</type>
+                    <priority>6</priority>
+                </group>
+            </callbackgroups>
+            </toolspecific>
+  </net>
+</pnml>

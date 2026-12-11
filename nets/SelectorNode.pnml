@@ -1,0 +1,101 @@
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="PTNET-0" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <page id="top">
+      <page id="SelectorNode">
+        <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                    <type>nodePage</type>
+                    <executor>multi</executor>
+                    <threads>1</threads>
+                                </toolspecific>
+        <place id="Selector-Task">
+          <name>
+            <text>Selector-Task</text>
+          </name>
+          <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <node>SelectorNode</node>
+                        <balloonMarking>
+                            <tokens>
+                                <token>{"object_id": "cube_red"}</token>
+                                <token>{"object_id": "cube_blue"}</token>
+                            </tokens>
+                        </balloonMarking>
+                                        </toolspecific>
+          <initialMarking>
+            <text>2</text>
+          </initialMarking>
+        </place>
+        <place id="Selector-Publisher">
+          <name>
+            <text>Selector-Publisher</text>
+          </name>
+          <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <node>SelectorNode</node>
+                                        </toolspecific>
+          <initialMarking>
+            <text>0</text>
+          </initialMarking>
+        </place>
+        <transition id="Selector-Start">
+          <name>
+            <text>Selector-Start</text>
+          </name>
+          <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+
+                        <node>SelectorNode</node>
+                        <type>timeTransitionType</type>
+                        <time start="1" end="1"/>
+                                        </toolspecific>
+        </transition>
+        <arc id="a1" source="Selector-Task" target="Selector-Start">
+        </arc>
+        <arc id="a2" source="Selector-Start" target="Selector-Publisher">
+        </arc>
+      </page>
+    </page>
+    <name>
+      <text>MobileCleaning</text>
+    </name>
+    <toolspecific tool="de.tudresden.inf.st.pnml.splitter" version="0.0.1">
+
+<ports><port limit="0" name="Status" placeType="pub">SendReport-Send</port><port limit="0" name="Maintenance" placeType="pub">ReadReport-Send</port><port limit="0" name="CleanUp" placeType="pub">Selector-Publisher</port><port limit="0" name="Drop" placeType="pub">MainA-Send</port><port limit="0" name="Status" placeType="sub">ReadReport-PStart</port><port limit="0" name="Maintenance" placeType="sub">ChargeWF-PStart</port><port limit="0" name="CleanUp" placeType="sub">MainA-PStart</port><port limit="0" name="Drop" placeType="sub">MainB-PStart</port><port cResponsePlace="ChargeWF-P3" name="DropService" placeType="creq">ChargeWF-P2</port><port cResponsePlace="MainB-P5" name="DropService" placeType="creq">MainB-P4</port><port cResponsePlace="ChargeWF-P5" name="DropService" placeType="creq">ChargeWF-P4</port><port cResponsePlace="ChargeWF-P7" name="ChargerService" placeType="creq">ChargeWF-P6</port><port cResponsePlace="MainA-P5" name="PickService" placeType="creq">MainA-P4</port><port cResponsePlace="ChargeWF-P3" name="DriveService" placeType="creq">ChargeWF-P2</port><port cResponsePlace="MainB-P3" name="DriveService" placeType="creq">MainB-P2</port><port cResponsePlace="MainA-P3" name="DriveService" placeType="creq">MainA-P2</port><port cRequestPlace="ChargeWF-P2" name="DropService" placeType="cres">ChargeWF-P3</port><port cRequestPlace="ChargeWF-P4" name="DropService" placeType="cres">ChargeWF-P5</port><port cRequestPlace="MainB-P4" name="DropService" placeType="cres">MainB-P5</port><port cRequestPlace="ChargeWF-P6" name="ChargerService" placeType="cres">ChargeWF-P7</port><port cRequestPlace="MainA-P4" name="PickService" placeType="cres">MainA-P5</port><port cRequestPlace="ChargeWF-P2" name="DriveService" placeType="cres">ChargeWF-P3</port><port cRequestPlace="MainA-P2" name="DriveService" placeType="cres">MainA-P3</port><port cRequestPlace="MainB-P2" name="DriveService" placeType="cres">MainB-P3</port><port limit="1" name="DropService" placeType="sreq">Drop-PStart</port><port limit="1" name="ChargerService" placeType="sreq">Charge-PStart</port><port limit="1" name="PickService" placeType="sreq">Pick-PStart</port><port limit="1" name="DriveService" placeType="sreq">Drive-PStart</port><port limit="1" name="DropService" placeType="sres">Drop-PEnd</port><port limit="1" name="ChargerService" placeType="sres">Charge-PEnd</port><port limit="1" name="PickService" placeType="sres">Pick-PEnd</port><port limit="1" name="DriveService" placeType="sres">Drive-PEnd</port></ports>        </toolspecific>
+    <toolspecific tool="de.tudresden.inf.st.pnml.distributedPN" version="0.2">
+
+            <inputsignals>
+            </inputsignals>
+            <callbackgroups>
+                <group>
+                    <id>RobotGroup1</id>
+                    <type>exclusive</type>
+                    <priority>1</priority>
+                </group>
+                <group>
+                    <id>RobotGroup2</id>
+                    <type>exclusive</type>
+                    <priority>2</priority>
+                </group>
+                <group>
+                    <id>RobotGroup3</id>
+                    <type>exclusive</type>
+                    <priority>3</priority>
+                </group>
+                <group>
+                    <id>ChargerGroup</id>
+                    <type>exclusive</type>
+                    <priority>5</priority>
+                </group>
+                <group>
+                    <id>ControllerGroup</id>
+                    <type>exclusive</type>
+                    <priority>6</priority>
+                </group>
+            </callbackgroups>
+            </toolspecific>
+  </net>
+</pnml>
