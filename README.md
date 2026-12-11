@@ -21,12 +21,9 @@
 | ![Fetching Cube 1](docs/images/rviz_cube1_pick.png) | ![Docking & Charging](docs/images/rviz_charging.png) | ![All Cubes Delivered](docs/images/rviz_cube2_done.png) |
 | `pick(cube_red): running` (`57%`) with `out:robot_busy=true` | Docked at station (`36% LOW`), `out:battery_low=true`, Cube 2 safely held | `place: OK` (`72%`), desk cleared, both cubes sorted |
 
-<details>
-<summary>Full RViz2 + MoveIt 2 Workspace View</summary>
+### Full RViz2 + MoveIt 2 Workspace View
 
 ![Full RViz2 MoveIt2 Workspace](docs/images/rviz_full_workspace.png)
-
-</details>
 
 ---
 
@@ -52,6 +49,18 @@ This repository demonstrates how to:
 | **Robot Callbacks** | [`my_code/callbacks.py`](my_code/callbacks.py) | Executes `drive`, `pick`, and `place` transitions via MoveIt 2 / simulator ROS 2 services (`/drive_to`, `/pick_object`, `/place_object`) |
 | **Charger Net** | [`nets/ChargerNode.pnml`](nets/ChargerNode.pnml) | Manages docking and battery replenishment |
 | **Reactive Coordinator** | [`my_code/coordinator.py`](my_code/coordinator.py) | Subscribes to `robot_busy` & `battery_low` and publishes `sorting_allowed` & `charge_allowed` |
+
+---
+
+## Petri Net Models & All Components
+
+### All 4 DiNeROS Nodes (`SelectorNode`, `ControllerNode`, `RobotNode`, `ChargerNode`)
+
+![Complete DiNeROS Petri Net Architecture — All 4 Nodes and Components](docs/images/petri_nets_all_nodes.png)
+
+### `ControllerNode` Petri Net (Exact PNML Topology, Shared Locks, Signals & Ports)
+
+![ControllerNode Petri Net](docs/images/petri_net_controller.png)
 
 ---
 
@@ -125,6 +134,8 @@ Recorded directly from a live `code:=mine` simulation run (`dineros-runviz`):
         ├── rviz_cube2_done.png
         ├── rviz_full_workspace.png
         ├── system_architecture.png
+        ├── petri_nets_all_nodes.png
+        ├── petri_net_controller.png
         ├── deadlock_vs_coordination.png
         └── execution_trace.png
 ```
